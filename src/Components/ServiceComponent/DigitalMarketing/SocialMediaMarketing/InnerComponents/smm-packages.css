@@ -1,0 +1,253 @@
+/* smm-packages.css */
+.smm-packages-section {
+  padding: 100px 0;
+  background: #090909;
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Cyber Grid */
+.sp-bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 0;
+}
+
+.sp-header {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-header h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.sp-header p {
+  color: #888;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+/* Pricing Cards Container */
+.sp-cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+/* Individual Card (Monolith) */
+.sp-card {
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 16px;
+  padding: 40px 30px;
+  width: 420px;
+  position: relative;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Highlighted 'Popular' Card */
+.sp-card.popular {
+  background: #1a1a1a;
+  border-color: #ffd700;
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.15);
+  z-index: 5;
+}
+
+.sp-card.popular::before {
+  content: "MOST POPULAR";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffd700;
+  color: #000;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 5px 15px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+.sp-card:hover {
+  transform: translateY(-10px);
+  border-color: #403aff;
+  box-shadow: 0 10px 40px rgba(64, 58, 255, 0.2);
+}
+
+.sp-card.popular:hover {
+  transform: scale(1.05) translateY(-10px);
+  border-color: #ffd700;
+  box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+}
+
+/* Card Content */
+.sp-card h3 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.sp-desc {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+  height: 3em;
+}
+
+.sp-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+  flex-grow: 1;
+}
+
+.sp-features li {
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+.sp-features li::before {
+  content: "✓";
+  color: #403aff;
+  font-weight: bold;
+  margin-right: 10px;
+}
+
+.sp-card.popular .sp-features li::before {
+  color: #ffd700;
+}
+
+.sp-delivery {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+/* Button */
+.sp-btn {
+  background: transparent;
+  border: 1px solid #403aff;
+  color: #403aff;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+
+.sp-btn:hover {
+  background: #403aff;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(64, 58, 255, 0.4);
+}
+
+.sp-card.popular .sp-btn {
+  background: #ffd700;
+  color: #000;
+  border: none;
+}
+
+.sp-card.popular .sp-btn:hover {
+  background: #fff;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+/* Add-ons Section */
+.sp-addons {
+  margin-top: 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-addons h3 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.sp-addon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 20px;
+}
+
+.sp-addon-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  padding: 20px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s;
+}
+
+.sp-addon-item:hover {
+  border-color: #00f0ff;
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.sp-addon-icon {
+  font-size: 1.5rem;
+  color: #00f0ff;
+}
+
+.sp-addon-text {
+  font-size: 1rem;
+  color: #ccc;
+}
+
+/* Responsive */
+
+@media (max-width: 1400px) {
+  .sp-addon-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+  }
+  .sp-addon-item {
+    padding: 20px 8px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .sp-card.popular {
+    transform: scale(1);
+  }
+  .sp-card.popular:hover {
+    transform: translateY(-10px);
+  }
+  .sp-card {
+    width: 100%;
+    max-width: 400px;
+  }
+}

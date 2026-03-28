@@ -1,0 +1,364 @@
+/* platforms-we-manage.css */
+.platforms-manage-section {
+  padding: 50px 0;
+  background: #030303;
+  color: #fff;
+  font-family: "Outfit", sans-serif;
+  position: relative;
+  overflow: hidden;
+  min-height: 900px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  perspective: 1500px; /* Deep 3D space */
+}
+
+/* Dynamic Background */
+.pm-bg-gradient {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vw;
+  height: 150vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 179, 0, 0.1) 0%,
+    rgba(0, 0, 0, 1) 70%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pm-bg-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(white 1px, transparent 1px);
+  background-size: 50px 50px;
+  opacity: 0.1;
+  z-index: 0;
+  mask-image: radial-gradient(circle at center, black, transparent 80%);
+}
+
+.pm-header {
+  text-align: center;
+  position: relative;
+  z-index: 5;
+  margin-bottom: 50px;
+  pointer-events: none; /* Let clicks pass through to orbit if needed */
+}
+
+.pm-header h2 {
+  font-size: 4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 179, 0, 0.5);
+  margin-bottom: 10px;
+}
+
+.pm-header p {
+  font-size: 1.2rem;
+  color: #aaa;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* 3D Gyroscope Container */
+.pm-gyroscope-container {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  margin: 0 auto;
+  z-index: 2;
+  transform-style: preserve-3d;
+  animation: floatingContainer 6s ease-in-out infinite;
+}
+
+@keyframes floatingContainer {
+  0%,
+  100% {
+    transform: translateY(0) rotateX(10deg);
+  }
+  50% {
+    transform: translateY(-20px) rotateX(15deg);
+  }
+}
+
+/* The Glowing Core */
+.pm-core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffffff 0%,
+    #ffdd00 25%,
+    #ff9500 65%,
+    #994d00 100%
+  );
+  border-radius: 50%;
+  box-shadow:
+    0 0 60px rgba(255, 200, 0, 0.8),
+    0 0 100px rgba(255, 150, 0, 0.4),
+    inset 0 0 25px rgba(255, 255, 255, 0.9),
+    inset -10px -10px 20px rgba(153, 77, 0, 0.6);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pm-core::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  left: -5px;
+  right: -5px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 200, 0, 0.6);
+  animation: spinCore 10s linear infinite;
+}
+
+@keyframes spinCore {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.pm-core-text {
+  font-weight: 900;
+  font-size: 1.1rem;
+  text-align: center;
+  color: #fff;
+  text-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.9),
+    0 0 15px rgba(0, 0, 0, 0.6);
+  z-index: 12;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* The Rings (Orbits) */
+.pm-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 179, 0, 0.3);
+  box-shadow: 0 0 15px rgba(255, 179, 0, 0.1);
+}
+
+.ring-outer {
+  width: 550px;
+  height: 550px;
+  margin-top: -275px;
+  margin-left: -275px;
+  animation: rotateOuter 20s linear infinite;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.ring-middle {
+  width: 400px;
+  height: 400px;
+  margin-top: -200px;
+  margin-left: -200px;
+  animation: rotateMiddle 15s linear infinite; /* Reverse direction */
+  border-color: rgba(255, 179, 0, 0.4);
+  border-width: 2px;
+}
+
+.ring-inner {
+  width: 250px;
+  height: 250px;
+  margin-top: -125px;
+  margin-left: -125px;
+  animation: rotateInner 10s linear infinite;
+  border: 4px solid rgba(255, 255, 255, 0.05);
+  border-top-color: #ffae00;
+  border-bottom-color: #ffae00;
+}
+
+@keyframes rotateOuter {
+  0% {
+    transform: rotateX(70deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+@keyframes rotateMiddle {
+  0% {
+    transform: rotateY(60deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateY(60deg) rotateZ(0deg);
+  }
+}
+
+@keyframes rotateInner {
+  0% {
+    transform: rotateX(-30deg) rotateY(20deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(-30deg) rotateY(20deg) rotateZ(360deg);
+  }
+}
+
+/* Satellites (Planets) */
+.pm-satellite {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 193, 7, 0.3);
+  border: 1px solid rgba(255, 193, 7, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  box-shadow: 0 0 20px rgba(255, 193, 7, 0.2);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+/* Position Satellites on Rings */
+/* We align them to the ring's edge. 
+   Since the ring rotates, the satellite rotates with it. 
+   We need to Counter-Rotate the content or the satellite itself to keep it 'upright' relative to user POV
+   Or make them spheres that look good from any angle. */
+
+.ring-outer .sat-1 {
+  top: 0;
+  left: 50%;
+  margin-left: -30px;
+  margin-top: -30px;
+  animation: counterSpinOuter 20s linear infinite;
+}
+.ring-outer .sat-2 {
+  bottom: 0;
+  left: 50%;
+  margin-left: -30px;
+  margin-bottom: -30px;
+  animation: counterSpinOuter 20s linear infinite;
+}
+.ring-outer .sat-3 {
+  top: 50%;
+  left: 0;
+  margin-left: -30px;
+  margin-top: -30px;
+  animation: counterSpinOuter 20s linear infinite;
+}
+.ring-outer .sat-4 {
+  top: 50%;
+  right: 0;
+  margin-right: -30px;
+  margin-top: -30px;
+  animation: counterSpinOuter 20s linear infinite;
+}
+
+.ring-middle .sat-5 {
+  top: 0;
+  left: 50%;
+  margin-left: -30px;
+  margin-top: -30px;
+  animation: counterSpinMiddle 15s linear infinite;
+}
+.ring-middle .sat-6 {
+  bottom: 0;
+  left: 50%;
+  margin-left: -30px;
+  margin-bottom: -30px;
+  animation: counterSpinMiddle 15s linear infinite;
+}
+
+/* Counter Animations to keep icons somewhat recognizable */
+/* This is tricky in 3D. A Billboard approach (lookAt camera) is best, but CSS-only 'lookAt' is hard.
+   Instead, we'll use 2D planets on 3D rings, or just let them spin.
+   Let's try to keeping them upright-ish by reversing the ring rotation on the element. */
+
+@keyframes counterSpinOuter {
+  0% {
+    transform: rotateZ(360deg) rotateX(-70deg) scale(1);
+  }
+  100% {
+    transform: rotateZ(0deg) rotateX(-70deg) scale(1);
+  }
+}
+
+@keyframes counterSpinMiddle {
+  0% {
+    transform: rotateZ(0deg) rotateY(-60deg) scale(1);
+  }
+  100% {
+    transform: rotateZ(360deg) rotateY(-60deg) scale(1);
+  }
+}
+
+.pm-satellite img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+.pm-satellite:hover {
+  background: #fff;
+  transform: scale(
+    1.5
+  ) !important; /* Override animation transform temporarily */
+  z-index: 100;
+  box-shadow: 0 0 30px #ffae00;
+}
+
+/* Hover Detail Line */
+.pm-sat-info {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ffae00;
+  color: #000;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.pm-satellite:hover .pm-sat-info {
+  opacity: 1;
+}
+
+/* Mobile Fallback */
+.pm-mobile-grid {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .pm-gyroscope-container {
+    display: none;
+  }
+  .pm-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 20px;
+  }
+  .pm-bg-gradient {
+    height: auto;
+  }
+}
